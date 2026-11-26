@@ -10,6 +10,17 @@ The data come from the Kaggle dataset Age Assessment & Disease Risk Prediction. 
 
 Note: output/elovl2.rds is included becuase the full methylation file is too large for github. 
 
+# Synchronizing the package environment
+
+This project uses renv to record the exact versions of the R packages used to create the report. The versions are listed in renv.lock.
+
+Before building the report for the first time, run this from the project folder:
+```
+make install
+```
+
+This runs renv::restore(), which installs the package versions listed in renv.lock into a library for this project only. It does not change the packages installed elsewhere on your computer. The first time, renv may install itself automatically before restoring the other packages.
+
 # Building The Report
 
 Run from project folder to create finalproject2_Lim.html:
