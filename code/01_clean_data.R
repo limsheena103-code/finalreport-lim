@@ -4,7 +4,7 @@ library(dplyr)
 zip_path <- here::here("data.zip")                       
 elovl2_path <- here::here("output/elovl2.rds")
 
-map <- read.csv(unz(zip_path, "ai4bio_trainset/trainmap.csv"))   # sample_id, age, gender, sample_type, disease
+map <- read.csv(here::here("data/trainmap.csv"))    
 
 if (!file.exists(elovl2_path)) {                        
   con <- unz(zip_path, "ai4bio_trainset/traindata.csv", open = "r")
