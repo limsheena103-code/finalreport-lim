@@ -1,7 +1,6 @@
 here::i_am("code/01_clean_data.R")
 library(dplyr)
 
-zip_path <- here::here("data.zip")                       
 elovl2_path <- here::here("output/elovl2.rds")
 
 map <- read.csv(here::here("data/trainmap.csv"))    
