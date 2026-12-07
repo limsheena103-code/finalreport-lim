@@ -16,6 +16,12 @@ install:
 	Rscript -e "renv::restore(prompt = FALSE)"
 
 clean:
-	rm -f output/data_clean.rds output/table_one.rds output/fit.rds output/figure_one.png finalproject2_Lim.html
+	rm -f output/data_clean.rds output/table_one.rds output/fit.rds output/figure_one.png finalproject2_Lim.html report/finalproject2_Lim.html
 
-.PHONY: all clean install
+docker-run-mac:
+	docker run --rm -v "$$(pwd)/report":/project/report sheenalim/elovl2-report
+
+docker-run-windows:
+	docker run --rm -v "/$$(pwd)/report":/project/report sheenalim/elovl2-report
+
+.PHONY: all clean install docker-run-mac docker-run-windows
